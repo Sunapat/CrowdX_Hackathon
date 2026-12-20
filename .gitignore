@@ -1,0 +1,35 @@
+# dependencies and environments
+node_modules/
+.venv/
+.venv-browser/
+__pycache__/
+*.pyc
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# runtime data, never commit
+data/
+*.sqlite*
+*.db
+*.db-*
+.crowdx-outbox/
+vision-outbox.json
+vision-outbox.tmp
+
+# media and model weights
+*.mp4
+*.avi
+*.mov
+*.pt
+*.pth
+
+# tooling
+coverage/
+.ruff_cache/
+.DS_Store
+__MACOSX/
+.vscode/
+.idea/
