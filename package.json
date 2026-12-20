@@ -1,0 +1,30 @@
+{
+  "name": "crowdx-portfolio",
+  "version": "4.0.2",
+  "private": true,
+  "description": "Local-first event analytics: camera line-crossing counts, event finances and travel-emission estimates",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check server.js && node --check src/domain.js && node --check src/store.js && node --check public/app.js && node --check public/ui.js && node --check public/i18n.js",
+    "preflight": "node scripts/preflight.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "event-analytics",
+    "computer-vision",
+    "sqlite",
+    "nodejs",
+    "carbon-footprint"
+  ],
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

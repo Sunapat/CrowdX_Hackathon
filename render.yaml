@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: crowdx-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: CROWDX_PUBLIC_DEMO
+        value: '1'
