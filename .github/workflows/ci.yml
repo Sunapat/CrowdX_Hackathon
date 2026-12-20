@@ -1,0 +1,52 @@
+name: Verify CrowdX
+on: [push, pull_request]
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run check
+      - run: npm test
+      - run: npm run preflight
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install black ruff
+      - run: black --check vision tests
+      - run: ruff check vision tests
+      - run: python -m unittest discover -s vision -p 'test_*.py'
+      - run: python -m py_compile vision/ai_node.py
+      - run: python tests/worker_integration.py
+  browser:
+    # Playwright smoke test. Informational only: it does not block the build.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: CROWDX_CAPTURE=1 python tests/browser_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crowdx-browser-screenshots
+          path: docs/*.png
+          if-no-files-found: warn
