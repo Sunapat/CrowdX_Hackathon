@@ -1,0 +1,12 @@
+node_modules
+.git
+.github
+data
+docs
+tests
+vision
+scripts
+*.mp4
+*.pt
+.env
+.env.*
